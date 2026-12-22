@@ -1,805 +1,1338 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>TiconRex — Core Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=JetBrains+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
-<style>
-:root{
-  --void:#050505;--gold:#c9a84c;--gold-dim:#7a5f28;--gold-l:#e8cc7a;
-  --warm:#f0ece4;--mist:#9a9080;--muted:#444;--uv:#b84cff;
-  --green:#00ff50;--red:#ff4444;--panel:rgba(10,10,10,0.88);
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html,body{width:100%;height:100%;overflow:hidden;background:var(--void);}
-body{font-family:'JetBrains Mono',monospace;color:var(--warm);-webkit-font-smoothing:antialiased;}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="color-scheme" content="dark">
+  <title>Ticonderoga Systems Holdings | Sovereign Data &amp; Digital Infrastructure</title>
+  <meta name="description" content="Ticonderoga Systems Holdings builds secure, auditable digital infrastructure for data attestation, logistics intelligence, local information, institutional supply, home services, and business analytics.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ticonderoga.online/">
 
-/* ── DINO CANVAS ── */
-#dinoCanvas{
-  position:fixed;inset:0;width:100%;height:100%;
-  z-index:0;pointer-events:none;
-  -webkit-transform:translateZ(0);transform:translateZ(0);
-}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Cpath d='M16 5l9 5.2v10.4L16 27l-9-6.4V10.2z' fill='none' stroke='%23f1d592' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23c5a059'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="https://ticonderoga.online/apple-touch-icon.png">
 
-/* ── VIGNETTE ── */
-#vig{
-  position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 80% 80% at 50% 50%,
-    transparent 20%, rgba(5,5,5,.55) 65%, rgba(5,5,5,.95) 100%);
-}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ticonderoga Systems Holdings">
+  <meta property="og:title" content="Ticonderoga Systems Holdings | Sovereign Infrastructure">
+  <meta property="og:description" content="Secure, auditable systems for data, identity, logistics, and transactions. Designed for control, continuity, and verifiable operations.">
+  <meta property="og:url" content="https://ticonderoga.online/">
+  <meta property="og:image" content="https://ticonderoga.online/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ticonderoga Systems Holdings — sovereign digital infrastructure">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ticonderoga Systems Holdings">
+  <meta name="twitter:description" content="Sovereign data. Controlled systems. Digital infrastructure built for verification and continuity.">
+  <meta name="twitter:image" content="https://ticonderoga.online/og-image.png">
 
-/* ── SCANLINES ── */
-#vig::after{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(
-    0deg, transparent, transparent 2px,
-    rgba(0,0,0,.08) 2px, rgba(0,0,0,.08) 4px
-  );
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-/* ── HEADER ── */
-header{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(5,5,5,.94);border-bottom:1px solid rgba(201,168,76,.1);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:.5rem 1rem;height:52px;backdrop-filter:blur(20px);
-}
-.logo{display:flex;align-items:center;gap:.6rem;}
-.logo-hex{width:28px;height:28px;animation:hpulse 4s ease-in-out infinite;}
-@keyframes hpulse{0%,100%{opacity:1;transform:rotate(0)}50%{opacity:.7;transform:rotate(30deg)}}
-.logo-name{font-family:'Cinzel',serif;font-size:.7rem;font-weight:700;
-  letter-spacing:.2em;color:var(--gold);text-transform:uppercase;}
-.logo-sub{font-size:.38rem;color:var(--gold-dim);letter-spacing:.15em;
-  text-transform:uppercase;margin-top:2px;}
-.hdr-right{display:flex;align-items:center;gap:.8rem;}
-.status-pill{display:flex;align-items:center;gap:.35rem;
-  font-size:.42rem;letter-spacing:.1em;color:var(--green);}
-.status-dot{width:6px;height:6px;border-radius:50%;
-  background:var(--green);animation:blink 2s step-end infinite;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-.hdr-time{font-size:.42rem;color:var(--muted);letter-spacing:.08em;}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Ticonderoga Systems Holdings",
+    "url": "https://ticonderoga.online/",
+    "logo": "https://ticonderoga.online/apple-touch-icon.png",
+    "description": "A digital infrastructure company developing secure, auditable systems for data, identity, logistics, transactions, and connected services.",
+    "brand": { "@type": "Brand", "name": "Ticonderoga" },
+    "knowsAbout": [
+      "Digital infrastructure",
+      "Data attestation",
+      "Cryptographic verification",
+      "Logistics intelligence",
+      "Edge computing",
+      "Business analytics",
+      "Identity and access management"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Ticonderoga Systems Holdings",
+    "url": "https://ticonderoga.online/",
+    "inLanguage": "en-US"
+  }
+  </script>
 
-/* ── SIDEBAR ── */
-aside{
-  position:fixed;left:0;top:52px;bottom:0;width:56px;z-index:90;
-  background:rgba(5,5,5,.92);border-right:1px solid rgba(201,168,76,.07);
-  display:flex;flex-direction:column;align-items:center;
-  padding:.8rem 0;gap:.5rem;backdrop-filter:blur(10px);
-}
-.nav-icon{
-  width:36px;height:36px;border-radius:6px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:.9rem;cursor:pointer;transition:all .2s;
-  color:var(--muted);border:1px solid transparent;
-  position:relative;
-}
-.nav-icon:hover,.nav-icon.active{
-  background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.2);
-  color:var(--gold);
-}
-.nav-icon.active::before{
-  content:'';position:absolute;left:-1px;top:25%;bottom:25%;
-  width:2px;background:var(--gold);border-radius:0 2px 2px 0;
-}
-.nav-sep{width:28px;height:1px;background:rgba(201,168,76,.08);margin:.3rem 0;}
+  <style>
+    :root {
+      --phi: 1.618;
+      --space-1: .618rem;
+      --space-2: 1rem;
+      --space-3: 1.618rem;
+      --space-4: 2.618rem;
+      --space-5: 4.236rem;
+      --space-6: 6.854rem;
 
-/* ── MAIN CONTENT ── */
-main{
-  position:fixed;left:56px;top:52px;right:0;bottom:0;
-  z-index:10;overflow-y:auto;padding:1rem;
-  scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.2) transparent;
-}
-main::-webkit-scrollbar{width:4px;}
-main::-webkit-scrollbar-track{background:transparent;}
-main::-webkit-scrollbar-thumb{background:rgba(201,168,76,.2);border-radius:2px;}
+      --bg: #050505;
+      --bg-2: #070708;
+      --surface: #0b0b0d;
+      --surface-2: #101014;
 
-/* ── GRID ── */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-  gap:.8rem;
-  max-width:1400px;
-}
+      --gold: #c5a059;
+      --gold-bright: #f1d592;
+      --gold-deep: #8a6d33;
+      --gold-soft: rgba(197,160,89,.18);
+      --blue: #60a5fa;
 
-/* ── CARDS ── */
-.card{
-  background:var(--panel);border:1px solid rgba(201,168,76,.08);
-  border-radius:6px;padding:1rem;backdrop-filter:blur(8px);
-  transition:border-color .3s;position:relative;overflow:hidden;
-}
-.card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent);
-  opacity:0;transition:opacity .3s;
-}
-.card:hover{border-color:rgba(201,168,76,.2);}
-.card:hover::before{opacity:1;}
-.card.full{grid-column:1/-1;}
-.card.half{grid-column:span 2;}
+      --text: #f4f1eb;
+      --muted: #aaa6a0;
+      --faint: #77736d;
 
-.card-label{font-size:.38rem;letter-spacing:.25em;color:var(--gold-dim);
-  text-transform:uppercase;margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem;}
-.card-label::before{content:'';width:16px;height:1px;background:var(--gold-dim);}
-.card-val{font-family:'Cinzel',serif;font-size:2rem;font-weight:700;
-  color:var(--gold);line-height:1;margin-bottom:.2rem;}
-.card-val.green{color:var(--green);text-shadow:0 0 20px rgba(0,255,80,.3);}
-.card-val.red{color:var(--red);}
-.card-sub{font-size:.42rem;color:var(--mist);letter-spacing:.06em;}
+      --line: #1e1e24;
+      --line-2: #2b2b34;
+      --danger: #e87968;
 
-/* ── STAT ROW ── */
-.stat-row{display:flex;gap:1.2rem;flex-wrap:wrap;}
-.stat{flex:1;min-width:80px;}
-.stat-v{font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;
-  color:var(--gold);display:block;line-height:1;}
-.stat-l{font-size:.35rem;color:var(--muted);letter-spacing:.12em;
-  text-transform:uppercase;display:block;margin-top:.25rem;}
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", system-ui, sans-serif;
+      --max: 1180px;
+      --ease: cubic-bezier(.2,.7,.2,1);
+    }
 
-/* ── BARS ── */
-.bar-row{display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem;}
-.bar-item{display:flex;align-items:center;gap:.6rem;}
-.bar-name{font-size:.38rem;color:var(--mist);width:80px;flex-shrink:0;letter-spacing:.06em;}
-.bar-track{flex:1;height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;}
-.bar-fill{height:100%;border-radius:2px;transition:width 1.5s cubic-bezier(.23,1,.32,1);}
-.bar-pct{font-size:.38rem;color:var(--gold);width:30px;text-align:right;flex-shrink:0;}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
-/* ── FEED ── */
-.feed{display:flex;flex-direction:column;gap:0;max-height:160px;overflow-y:auto;
-  scrollbar-width:none;}
-.feed::-webkit-scrollbar{display:none;}
-.feed-item{
-  display:flex;align-items:flex-start;gap:.5rem;
-  padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.04);
-  font-size:.42rem;line-height:1.5;
-}
-.feed-time{color:var(--gold-dim);flex-shrink:0;width:52px;}
-.feed-type{
-  flex-shrink:0;padding:.1rem .3rem;border-radius:2px;
-  font-size:.35rem;letter-spacing:.08em;text-transform:uppercase;
-}
-.feed-type.ok{background:rgba(0,255,80,.1);color:var(--green);}
-.feed-type.warn{background:rgba(201,168,76,.1);color:var(--gold);}
-.feed-type.err{background:rgba(255,68,68,.1);color:var(--red);}
-.feed-type.info{background:rgba(184,76,255,.1);color:var(--uv);}
-.feed-msg{color:var(--mist);flex:1;}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
 
-/* ── CANVAS MINI ── */
-.mini-canvas{width:100%;height:60px;border-radius:4px;
-  background:rgba(0,0,0,.3);display:block;}
+    .noise {
+      position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+      opacity: .028; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-/* ── NODE MAP ── */
-.node-map{position:relative;height:100px;margin-top:.5rem;}
-.node{
-  position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;
-  cursor:default;
-}
-.node-dot{
-  width:10px;height:10px;border-radius:50%;
-  border:2px solid var(--gold);background:rgba(201,168,76,.15);
-  box-shadow:0 0 10px rgba(201,168,76,.3);
-  animation:npulse 2s ease-in-out infinite;
-}
-.node-dot.active{
-  background:rgba(201,168,76,.4);
-  box-shadow:0 0 16px rgba(201,168,76,.5);
-}
-@keyframes npulse{0%,100%{box-shadow:0 0 10px rgba(201,168,76,.3)}50%{box-shadow:0 0 20px rgba(201,168,76,.6)}}
-.node-lbl{font-size:.32rem;color:var(--gold-dim);letter-spacing:.06em;text-align:center;}
-.node-pct{font-family:'Cinzel',serif;font-size:.5rem;color:var(--gold);}
-.node-line{position:absolute;background:rgba(201,168,76,.15);height:1px;transform-origin:left center;}
+    .skip-link {
+      position: absolute; top: -60px; left: 1rem; z-index: 1000;
+      background: var(--gold-bright); color: #080808;
+      padding: .7rem 1rem; text-decoration: none; font-weight: 600;
+    }
+    .skip-link:focus { top: 1rem; }
 
-/* ── DINO HUD ── */
-#dinoHud{
-  position:fixed;bottom:16px;left:72px;z-index:50;
-  font-size:.38rem;letter-spacing:.12em;color:rgba(201,168,76,.3);
-  line-height:1.9;pointer-events:none;
-}
+    .shell { width: min(calc(100% - 2.5rem), var(--max)); margin-inline: auto; }
 
-/* ── SECTION TITLE ── */
-.sec-title{
-  font-family:'Cinzel',serif;font-size:.55rem;font-weight:700;
-  letter-spacing:.2em;color:var(--gold);text-transform:uppercase;
-  margin:1rem 0 .6rem;display:flex;align-items:center;gap:.5rem;
-}
-.sec-title::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.1);}
+    .eyebrow {
+      color: var(--gold); font-size: .7rem; font-weight: 700;
+      letter-spacing: .19em; text-transform: uppercase;
+    }
+    .serif { font-family: var(--serif); font-weight: 500; }
+    .muted { color: var(--muted); }
+    .gold { color: var(--gold-bright); }
 
-/* ── SCROLLABLE MAIN ── */
-.scroll-content{padding-bottom:2rem;}
+    .section {
+      padding: clamp(4.5rem, 9vw, 8rem) 0;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .section-head { max-width: 760px; margin: 0 auto 3.2rem; text-align: center; }
+    .section-head h2 {
+      font: italic 500 clamp(2.5rem, 5vw, 4.3rem)/1.02 var(--serif);
+      margin: .55rem 0 1rem;
+      letter-spacing: -.02em;
+    }
+    .section-head p { color: var(--muted); margin: 0 auto; max-width: 680px; }
 
-/* ── PULSE BAR ── */
-.pbar{
-  position:fixed;bottom:0;left:56px;right:0;z-index:100;
-  background:rgba(5,5,5,.95);border-top:1px solid rgba(201,168,76,.07);
-  padding:.3rem 1rem;display:flex;align-items:center;gap:.8rem;
-  overflow-x:auto;scrollbar-width:none;height:30px;
-}
-.pbar::-webkit-scrollbar{display:none;}
-.pi{font-size:.38rem;letter-spacing:.07em;color:var(--muted);white-space:nowrap;}
-.pi .ok{color:var(--green);}
-.pi .w{color:var(--gold);}
-.pi .v{color:var(--warm);}
+    .ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: .9rem; margin-top: .4rem;
+    }
+    .ornament span {
+      height: 1px; width: 64px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .ornament span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+    .ornament i {
+      width: 6px; height: 6px; transform: rotate(45deg);
+      background: var(--gold); box-shadow: 0 0 12px rgba(197,160,89,.9);
+    }
 
-@media(max-width:600px){
-  aside{width:44px;}
-  main{left:44px;}
-  .pbar{left:44px;}
-  .grid{grid-template-columns:1fr;}
-  .card.half{grid-column:span 1;}
-}
-</style>
+    /* ============ HEADER ============ */
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      border-bottom: 1px solid transparent;
+      transition: background .35s var(--ease), border-color .35s var(--ease), backdrop-filter .35s;
+    }
+    .site-header.scrolled {
+      background: rgba(5,5,5,.72);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border-bottom-color: var(--line);
+    }
+    .nav {
+      min-height: 78px; display: flex; align-items: center;
+      justify-content: space-between; gap: 1.5rem;
+      transition: min-height .35s var(--ease);
+    }
+    .site-header.scrolled .nav { min-height: 64px; }
+
+    .brand { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; }
+    .brand strong {
+      font: 600 1.35rem var(--serif); letter-spacing: .12em;
+      color: var(--gold-bright);
+    }
+    .brand span {
+      margin-top: .38rem; font-size: .56rem; letter-spacing: .22em; color: #aaa092;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; }
+    .nav-links a {
+      color: #d0cbc1; font-size: .76rem; text-decoration: none;
+      letter-spacing: .06em; transition: color .2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -6px;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links .nav-portal {
+      border: 1px solid rgba(197,160,89,.55); border-radius: 999px;
+      padding: .65rem 1rem; color: var(--gold-bright);
+      transition: background .25s, border-color .25s, box-shadow .25s;
+    }
+    .nav-links .nav-portal::after { display: none; }
+    .nav-links .nav-portal:hover {
+      background: rgba(197,160,89,.1);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 24px rgba(197,160,89,.18);
+    }
+
+    .menu-toggle {
+      display: none; background: transparent; color: var(--text);
+      border: 1px solid var(--line); border-radius: 8px;
+      padding: .55rem .7rem; font: inherit; cursor: pointer;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: min(980px, 100svh);
+      position: relative; isolation: isolate;
+      display: grid; place-items: center;
+      text-align: center;
+      padding: 10rem 1.25rem 6rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+
+    .hero-glow {
+      position: absolute; inset: -20% -10% auto -10%; height: 90%;
+      background:
+        radial-gradient(ellipse 55% 45% at 50% 22%, rgba(197,160,89,.16), transparent 62%),
+        radial-gradient(ellipse 45% 40% at 82% 72%, rgba(40,91,150,.10), transparent 60%),
+        radial-gradient(ellipse 40% 35% at 14% 78%, rgba(197,160,89,.07), transparent 60%);
+      animation: breathe 14s ease-in-out infinite alternate;
+    }
+    @keyframes breathe { to { opacity: .65; } }
+
+    .hero-grid {
+      position: absolute; left: -30%; right: -30%; bottom: -8%; height: 68%;
+      background-image:
+        linear-gradient(to right, rgba(197,160,89,.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(197,160,89,.14) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: perspective(520px) rotateX(62deg);
+      transform-origin: bottom center;
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.9), transparent 82%);
+      mask-image: linear-gradient(to top, rgba(0,0,0,.9), transparent 82%);
+      opacity: .55;
+      animation: gridDrift 24s linear infinite;
+    }
+    @keyframes gridDrift { to { background-position: 64px 64px; } }
+
+    .hero-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(5,5,5,.85) 100%);
+    }
+
+    .pointer-glow {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(420px circle at var(--x,50%) var(--y,50%), rgba(241,213,146,.07), transparent 62%);
+    }
+
+    .hero-inner { width: min(920px, 100%); position: relative; z-index: 1; }
+
+    .orbital {
+      position: relative;
+      width: min(300px, 62vw);
+      aspect-ratio: 1;
+      margin: 0 auto 2.2rem;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+      animation: orbitalFloat 9s ease-in-out infinite alternate;
+    }
+    @keyframes orbitalFloat { to { transform: translateY(-9px); } }
+
+    .orbit {
+      position: absolute; inset: 0;
+      transform-style: preserve-3d;
+      transform: rotateY(var(--yaw, 0deg)) rotateX(var(--tilt, 74deg));
+    }
+    .orbit-plane {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 1px solid var(--ring, rgba(197,160,89,.34));
+      box-shadow: inset 0 0 26px rgba(197,160,89,.05);
+      animation: spin var(--dur, 20s) linear infinite;
+      animation-direction: var(--dir, normal);
+    }
+    .sat {
+      position: absolute; top: -3.5px; left: 50%;
+      width: 7px; height: 7px; margin-left: -3.5px;
+      border-radius: 50%;
+      background: var(--sat, var(--gold-bright));
+      box-shadow: 0 0 14px 3px var(--sat-glow, rgba(241,213,146,.65));
+    }
+    @keyframes spin { to { transform: rotateZ(360deg); } }
+
+    .core {
+      position: absolute; left: 50%; top: 50%;
+      width: 46px; height: 46px; margin: -23px 0 0 -23px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #fff8e6 0%, var(--gold-bright) 28%, var(--gold) 58%, #5c4620 100%);
+      box-shadow:
+        0 0 46px 10px rgba(197,160,89,.34),
+        0 0 130px 44px rgba(197,160,89,.11);
+      animation: corePulse 4.5s ease-in-out infinite alternate;
+    }
+    @keyframes corePulse {
+      to { transform: scale(1.09); box-shadow: 0 0 66px 16px rgba(197,160,89,.44), 0 0 170px 60px rgba(197,160,89,.14); }
+    }
+    .core-halo {
+      position: absolute; left: 50%; top: 50%;
+      width: 132px; height: 132px; margin: -66px 0 0 -66px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(241,213,146,.75) 90deg, transparent 190deg);
+      -webkit-mask: radial-gradient(circle, transparent 56%, #000 58%, #000 63%, transparent 65%);
+      mask: radial-gradient(circle, transparent 56%, #000 58%, #000 63%, transparent 65%);
+      animation: spin 7s linear infinite;
+      filter: blur(.6px);
+    }
+
+    .hero h1 {
+      font: italic 500 clamp(3.4rem, 8vw, 6.7rem)/.9 var(--serif);
+      letter-spacing: -.035em;
+      margin: 0 0 1.35rem;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f1eb 38%, #c9b587 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .hero h1 span {
+      display: block; margin-top: 1.45rem;
+      font: 600 clamp(.72rem, 1.7vw, .95rem)/1.5 var(--sans);
+      letter-spacing: .24em; text-transform: uppercase;
+      color: var(--gold);
+      -webkit-text-fill-color: var(--gold);
+    }
+    .hero-copy {
+      max-width: 650px; margin: 0 auto 2rem; color: #aaa7a1;
+      font-size: clamp(.98rem, 1.5vw, 1.1rem); font-weight: 300;
+    }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+
+    .btn {
+      position: relative; overflow: hidden;
+      display: inline-flex; justify-content: center; align-items: center; gap: .6rem;
+      min-height: 48px; border-radius: 999px; padding: .85rem 1.6rem;
+      font: 600 .78rem var(--sans); letter-spacing: .09em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+      transition: transform .25s var(--ease), background .25s, border-color .25s, box-shadow .25s;
+    }
+    .btn::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 32%, rgba(255,255,255,.45) 50%, transparent 68%);
+      transform: translateX(-130%);
+      transition: transform .8s var(--ease);
+      pointer-events: none;
+    }
+    .btn:hover::after { transform: translateX(130%); }
+    .btn:active { transform: translateY(0) scale(.985); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #080808;
+      box-shadow: 0 0 28px rgba(197,160,89,.16), inset 0 1px 0 rgba(255,255,255,.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 34px rgba(197,160,89,.32), inset 0 1px 0 rgba(255,255,255,.45);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,.025);
+      border-color: #4a4030; color: #e6d5b2;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 0 26px rgba(197,160,89,.14);
+    }
+    .btn[disabled] { opacity: .6; cursor: progress; }
+
+    .hero-note {
+      margin-top: 1.4rem; color: var(--faint);
+      font-size: .7rem; letter-spacing: .08em;
+    }
+
+    /* ============ TICKER ============ */
+    .ticker {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-2);
+      overflow: hidden;
+      padding: .95rem 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+    .ticker-track {
+      display: flex; gap: 2.2rem; width: max-content;
+      animation: marquee 46s linear infinite;
+    }
+    .ticker-track span {
+      font: 500 .68rem var(--sans); letter-spacing: .22em;
+      text-transform: uppercase; color: #7d776d; white-space: nowrap;
+    }
+    .ticker-track i {
+      color: var(--gold); font-size: .5rem; align-self: center;
+      font-style: normal; opacity: .7;
+    }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ============ PLATFORMS ============ */
+    .platforms { background: var(--surface); }
+
+    .platform-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem;
+    }
+    .platform-card {
+      position: relative; overflow: hidden;
+      min-height: 292px;
+      display: flex; flex-direction: column;
+      padding: 1.7rem;
+      background: linear-gradient(150deg, #101114 0%, #08080a 78%);
+      border: 1px solid var(--line);
+      transition: transform .35s var(--ease), background .35s, box-shadow .35s;
+    }
+    .platform-card::before {
+      content: ""; position: absolute; inset: 0; padding: 1px;
+      background: linear-gradient(135deg, var(--gold-bright), rgba(197,160,89,.06) 42%, rgba(96,165,250,.45));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0; transition: opacity .35s var(--ease);
+      pointer-events: none;
+    }
+    .platform-card::after {
+      content: attr(data-index);
+      position: absolute; right: .9rem; bottom: .2rem;
+      font: 600 5.2rem/1 var(--serif);
+      color: rgba(255,255,255,.028);
+      pointer-events: none;
+      transition: color .35s, transform .35s var(--ease);
+    }
+    .platform-card:hover {
+      transform: translateY(-6px);
+      background: linear-gradient(150deg, #14151a 0%, #0a0a0c 78%);
+      box-shadow: 0 22px 48px -18px rgba(0,0,0,.9), 0 0 0 1px rgba(197,160,89,.08);
+    }
+    .platform-card:hover::before { opacity: 1; }
+    .platform-card:hover::after { color: rgba(197,160,89,.07); transform: translateY(-4px); }
+
+    .card-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 1.1rem;
+    }
+    .platform-index {
+      color: #6f6656; font: .72rem monospace; letter-spacing: .08em;
+    }
+    .card-icon {
+      width: 26px; height: 26px; color: var(--gold); opacity: .75;
+      transition: transform .4s var(--ease), opacity .35s, color .35s;
+    }
+    .card-icon svg { width: 100%; height: 100%; display: block; }
+    .platform-card:hover .card-icon {
+      opacity: 1; color: var(--gold-bright);
+      transform: rotate(-6deg) scale(1.1);
+    }
+
+    .platform-tag {
+      color: var(--gold); font-size: .65rem; font-weight: 700;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    .platform-title {
+      font: 600 1.8rem/1.1 var(--serif);
+      margin: .55rem 0 .7rem;
+      transition: color .3s;
+    }
+    .platform-card:hover .platform-title { color: var(--gold-bright); }
+    .platform-desc {
+      color: var(--muted); font-size: .87rem;
+      margin: 0 0 1.2rem; flex: 1;
+    }
+    .platform-meta {
+      border-top: 1px solid var(--line);
+      padding-top: .8rem;
+      color: #b49a68; font: .72rem monospace;
+    }
+
+    /* ============ ARCHITECTURE ============ */
+    .architecture {
+      background:
+        radial-gradient(circle at 78% 48%, rgba(24,43,68,.55), transparent 44%),
+        radial-gradient(circle at 12% 20%, rgba(197,160,89,.05), transparent 40%),
+        var(--bg);
+    }
+    .architecture-grid {
+      display: grid; grid-template-columns: .9fr 1.1fr;
+      gap: 3rem; align-items: center;
+    }
+    .architecture-copy h2 {
+      font: italic 500 clamp(2.6rem, 5vw, 4.5rem)/.98 var(--serif);
+      margin: .7rem 0 1.3rem;
+      letter-spacing: -.02em;
+    }
+    .architecture-copy p {
+      color: var(--muted); font-weight: 300; max-width: 480px;
+    }
+    .principles { display: grid; gap: .8rem; margin-top: 1.7rem; }
+    .principle {
+      display: flex; gap: .8rem; align-items: center;
+      color: #d8d2c8; font-size: .86rem;
+      padding: .55rem .8rem;
+      border-left: 1px solid rgba(197,160,89,.28);
+      background: linear-gradient(90deg, rgba(197,160,89,.04), transparent 65%);
+      transition: border-color .3s, background .3s, transform .3s var(--ease);
+    }
+    .principle:hover {
+      border-left-color: var(--gold-bright);
+      background: linear-gradient(90deg, rgba(197,160,89,.11), transparent 70%);
+      transform: translateX(3px);
+    }
+    .principle::before { content: "◇"; color: var(--gold); font-size: 1.05rem; }
+
+    .iso-visual {
+      min-height: 400px;
+      display: grid; place-items: center;
+      perspective: 1200px;
+    }
+    .iso-visual svg {
+      width: min(100%, 540px); height: auto;
+      filter: drop-shadow(0 26px 40px rgba(0,0,0,.65));
+    }
+
+    .iso-stack { animation: isoFloat 9s ease-in-out infinite alternate; }
+    @keyframes isoFloat { to { transform: translateY(-11px); } }
+
+    .plate {
+      fill: rgba(16,22,34,.35);
+      stroke: url(#plateGrad);
+      stroke-width: 1.2;
+    }
+    .plate-top { fill: rgba(197,160,89,.045); }
+
+    .vline {
+      stroke: url(#plateGrad);
+      stroke-width: 1;
+      stroke-dasharray: 4 7;
+      animation: dash 7s linear infinite;
+      opacity: .85;
+    }
+    @keyframes dash { to { stroke-dashoffset: -44; } }
+
+    .beam {
+      stroke: url(#beamGrad);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-dasharray: 6 12;
+      animation: dash 4s linear infinite;
+    }
+
+    .node {
+      fill: var(--gold-bright);
+      animation: nodePulse 3.2s ease-in-out infinite alternate;
+    }
+    .node:nth-of-type(2) { animation-delay: .5s; }
+    .node:nth-of-type(3) { animation-delay: 1s; }
+    .node:nth-of-type(4) { animation-delay: 1.5s; }
+    .node:nth-of-type(5) { animation-delay: 2s; }
+    @keyframes nodePulse {
+      from { opacity: .35; }
+      to   { opacity: 1; }
+    }
+    .node-halo { fill: url(#nodeGlow); opacity: .5; animation: nodePulse 3.2s ease-in-out infinite alternate; }
+
+    /* ============ ECOSYSTEM ============ */
+    .ecosystem { background: var(--surface); }
+    .ecosystem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .ecosystem-card {
+      position: relative; overflow: hidden;
+      border: 1px solid var(--line);
+      padding: 1.7rem;
+      background: #09090b;
+      transition: transform .35s var(--ease), border-color .35s, background .35s;
+    }
+    .ecosystem-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(197,160,89,.5);
+      background: #0c0c0f;
+    }
+    .ecosystem-card h3 { font: 600 1.55rem var(--serif); margin: .6rem 0; }
+    .ecosystem-card p { color: var(--muted); font-size: .85rem; margin: 0; }
+    .ecosystem-card a {
+      display: inline-block; margin-top: 1rem;
+      color: var(--gold-bright); font-size: .75rem; text-decoration: none;
+      transition: letter-spacing .3s var(--ease);
+    }
+    .ecosystem-card a:hover { letter-spacing: .04em; }
+
+    /* ============ PRICING ============ */
+    .pricing { background: var(--surface); }
+    .pricing-container {
+      max-width: 1000px; margin: auto;
+      display: grid; grid-template-columns: 1.5fr 1fr;
+      background: #080809;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .pricing-container::before {
+      content: ""; position: absolute; inset: 0; padding: 1px;
+      background: linear-gradient(135deg, rgba(241,213,146,.6), transparent 38%, transparent 62%, rgba(96,165,250,.35));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .pricing-details { padding: clamp(1.5rem, 4vw, 3rem); }
+    .pricing-details h3 {
+      font: 600 clamp(2rem, 4vw, 2.8rem)/1 var(--serif);
+      margin: .7rem 0;
+    }
+    .pricing-details p { color: var(--muted); font-size: .9rem; }
+    .features { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+    .features li {
+      padding: .78rem 0; border-bottom: 1px solid var(--line);
+      font-size: .85rem; color: #d4d0c9;
+      transition: color .3s, padding-left .3s var(--ease);
+    }
+    .features li:hover { color: var(--gold-bright); padding-left: .3rem; }
+    .features li::before { content: "—"; color: var(--gold); margin-right: .7rem; }
+
+    .pricing-card {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; padding: 2.2rem;
+      border-left: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(197,160,89,.13), transparent 62%),
+        linear-gradient(160deg, rgba(197,160,89,.06), transparent 70%);
+    }
+    .price-label {
+      color: var(--gold); font-size: .68rem;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+    .price {
+      font: 500 4.3rem/1 var(--serif); margin: .6rem 0 1.2rem;
+      background: linear-gradient(180deg, #fff, var(--gold-bright));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .price span {
+      -webkit-text-fill-color: var(--muted);
+      color: var(--muted); font: 300 .9rem var(--sans);
+    }
+    .checkout-error {
+      display: none; color: var(--danger); font-size: .8rem;
+      margin-top: 1rem; max-width: 280px;
+    }
+    .checkout-error[data-visible="true"] { display: block; }
+    .checkout-note {
+      color: var(--faint); font-size: .7rem;
+      margin-top: 1rem; max-width: 270px;
+    }
+    .noscript-note {
+      margin-top: 1rem; max-width: 280px;
+      color: var(--danger); font-size: .78rem;
+    }
+
+    /* ============ CONTACT ============ */
+    .contact { background: #080809; }
+    .contact-inner {
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .contact h2 {
+      font: italic 500 clamp(2.4rem, 5vw, 4rem)/1 var(--serif);
+      margin: .5rem 0;
+    }
+    .contact p { color: var(--muted); max-width: 570px; }
+    .contact-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+
+    /* ============ FOOTER ============ */
+    .site-footer { padding: 2.2rem 0; background: #050505; }
+    .footer-inner {
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+    .footer-links a {
+      color: #99948b; text-decoration: none; font-size: .72rem;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold-bright); }
+    .copyright { color: #68645e; font-size: .68rem; margin: .8rem 0 0; }
+
+    /* ============ REVEAL ============ */
+    /* Content visible by default; JS opts into the reveal animation */
+    [data-reveal] {
+      transition: opacity .75s var(--ease), transform .75s var(--ease);
+      transition-delay: calc(var(--i, 0) * 70ms);
+    }
+    .js-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    .js-ready [data-reveal].in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 980px) {
+      .platform-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute; top: 70px; left: 1rem; right: 1rem;
+        flex-direction: column; align-items: stretch; gap: 0;
+        padding: .6rem;
+        background: rgba(16,16,18,.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .nav-links[data-open="true"] { display: flex; }
+      .nav-links a { padding: .9rem; }
+      .nav-links a::after { display: none; }
+      .nav-links .nav-portal { text-align: center; margin: .4rem; }
+      .architecture-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .architecture-copy { max-width: 680px; }
+      .iso-visual { min-height: 320px; }
+      .ecosystem-grid { grid-template-columns: 1fr; }
+      .pricing-container { grid-template-columns: 1fr; }
+      .pricing-card { border-left: 0; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 650px) {
+      .shell { width: min(calc(100% - 2rem), var(--max)); }
+      .nav { min-height: 70px; }
+      .site-header.scrolled .nav { min-height: 60px; }
+      .hero { min-height: 820px; padding-top: 8.5rem; }
+      .hero h1 { font-size: clamp(3.2rem, 15vw, 4.8rem); }
+      .hero h1 span { letter-spacing: .15em; }
+      .platform-grid { grid-template-columns: 1fr; }
+      .platform-card { min-height: 230px; }
+      .contact-inner, .footer-inner { align-items: flex-start; flex-direction: column; }
+      .actions .btn, .contact-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+
+  <!-- ============ VISUAL UPGRADE (merged) ============ -->
+  <style>
+    .chain-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:0; opacity:.95; }
+    .hero-grid { opacity:.32; }
+    .hero-inner { z-index:2; }
+
+    .orbital::before {
+      content:""; position:absolute; inset:-38%; border-radius:50%;
+      background:radial-gradient(circle, rgba(241,213,146,.22) 0%, rgba(197,160,89,.08) 38%, transparent 66%);
+      filter:blur(10px); animation:breathe 6s ease-in-out infinite alternate;
+    }
+    .orbit-plane { box-shadow:0 0 18px rgba(197,160,89,.12), inset 0 0 26px rgba(197,160,89,.07); }
+    .sat { box-shadow:0 0 20px 5px var(--sat-glow, rgba(241,213,146,.7)); }
+
+    .hero h1 {
+      background:linear-gradient(100deg,#fff 0%,#f4f1eb 30%,#f1d592 46%,#fff8e6 50%,#f1d592 54%,#c9b587 75%,#f4f1eb 100%);
+      background-size:240% 100%; -webkit-background-clip:text; background-clip:text;
+      animation:sweep 7s ease-in-out 1.2s infinite alternate;
+    }
+    @keyframes sweep { from{background-position:100% 0} to{background-position:0 0} }
+    .hero h1 span { -webkit-text-fill-color:var(--gold); }
+
+    .platform-card, .ecosystem-card { --mx:50%; --my:50%; }
+    .platform-card > *, .ecosystem-card > * { position:relative; z-index:1; }
+    .platform-card > .spot, .ecosystem-card > .spot {
+      position:absolute; inset:0; z-index:0; pointer-events:none; opacity:0;
+      background:radial-gradient(320px circle at var(--mx) var(--my), rgba(241,213,146,.12), transparent 60%);
+      transition:opacity .3s;
+    }
+    .platform-card:hover > .spot, .ecosystem-card:hover > .spot, .platform-card.touch > .spot { opacity:1; }
+    .platform-card { border-radius:4px; }
+
+    .ticker-track span { color:#9a9386; }
+    .ticker:hover .ticker-track { animation-play-state:paused; }
+
+    .btn-primary { animation:btnGlow 3.6s ease-in-out infinite alternate; }
+    @keyframes btnGlow {
+      from{ box-shadow:0 0 22px rgba(197,160,89,.14), inset 0 1px 0 rgba(255,255,255,.35); }
+      to  { box-shadow:0 0 42px rgba(197,160,89,.36), inset 0 1px 0 rgba(255,255,255,.45); }
+    }
+
+    .progress { position:fixed; top:0; left:0; height:2px; width:100%; z-index:200; transform-origin:left;
+      transform:scaleX(0); background:linear-gradient(90deg,var(--gold),var(--gold-bright),var(--blue)); }
+
+    @media (prefers-reduced-motion: reduce){
+      .hero h1, .btn-primary, .orbital::before { animation:none !important; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<!-- ── 3D DINO CANVAS ── -->
-<canvas id="dinoCanvas"></canvas>
-<div id="vig"></div>
-<div id="dinoHud">
-  <div id="dh-fps">FPS  —</div>
-  <div id="dh-verts">VERTS  —</div>
-  <div id="dh-mode">MODE  ROAM</div>
-</div>
-
-<!-- ── HEADER ── -->
-<header>
-  <div class="logo">
-    <svg class="logo-hex" viewBox="0 0 100 115" fill="none">
-      <polygon points="50,3 97,27 97,88 50,112 3,88 3,27" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.08)"/>
-      <text x="50" y="68" text-anchor="middle" font-family="Cinzel,serif" font-size="32" font-weight="900" fill="#c9a84c">R</text>
-    </svg>
-    <div>
-      <div class="logo-name">TiconRex</div>
-      <div class="logo-sub">Core Operations · TSH</div>
+  <noscript>
+    <div style="max-width:42rem;margin:2rem auto;padding:1.5rem;font-family:Georgia,serif;line-height:1.6;color:#f4f1eb;background:#0b0b0d;border:1px solid #1e1e24;">
+      <h1>Ticonderoga Systems Holdings</h1>
+      <p><strong>Sovereign data and digital infrastructure.</strong> We build secure, auditable systems for data attestation, identity, logistics, and transactions — designed so you stay in control and can verify the math yourself.</p>
+      <h2>Active Platforms</h2>
+      <ul>
+        <li><strong>The Carnet Engine</strong> — Cryptographic proof via SHA-256 hashing and a tamper-evident, hash-chained ledger. Pilot pricing: $5 per verification.</li>
+        <li><strong>Freight Intelligence</strong> — Data-driven workflow for freight opportunities, broker signals, and operating context. B2B subscription.</li>
+        <li><strong>The Craig Gazette</strong> — Independent local reporting and public-interest research for the Yampa River region, Northwest Colorado.</li>
+        <li><strong>J Sons &amp; Wyld</strong> — Institutional wholesale supply of practical hygiene and care provisions.</li>
+        <li><strong>Deer Horn Home Living</strong> — Local non-medical home-support coordination: companionship, household help, scheduling, transportation.</li>
+        <li><strong>BEANS</strong> — Operational analytics for independent barbershops and salons. Concept pricing: $25–$99/month.</li>
+      </ul>
+      <h2>Pilot Access</h2>
+      <p>$49 one-time pilot license for the Carnet Engine, including a starter allotment of verification credits. Request access at <a href="mailto:hello@ticonderoga.online">hello@ticonderoga.online</a>.</p>
+      <h2>Contact</h2>
+      <p>Ticonderoga Systems Holdings · <a href="mailto:hello@ticonderoga.online">hello@ticonderoga.online</a></p>
+      <p>Operational portal: <a href="https://ticonderogasystem.xyz/">ticonderogasystem.xyz</a></p>
     </div>
-  </div>
-  <div class="hdr-right">
-    <div class="status-pill"><span class="status-dot"></span>ALL SYSTEMS NOMINAL</div>
-    <div class="hdr-time" id="hdrTime">--:--:--</div>
-  </div>
-</header>
+  </noscript>
 
-<!-- ── SIDEBAR ── -->
-<aside>
-  <div class="nav-icon active" title="Dashboard">⬡</div>
-  <div class="nav-icon" title="DAP Engine">◈</div>
-  <div class="nav-icon" title="Streams">≋</div>
-  <div class="nav-icon" title="Nodes">◉</div>
-  <div class="nav-sep"></div>
-  <div class="nav-icon" title="TEAKWOOD">⬟</div>
-  <div class="nav-icon" title="TicoJitsu">⚡</div>
-  <div class="nav-sep"></div>
-  <div class="nav-icon" title="Settings" style="margin-top:auto;">⚙</div>
-</aside>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-<!-- ── MAIN ── -->
-<main>
-  <div class="scroll-content">
+  <header class="site-header" id="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Ticonderoga Systems Holdings home">
+        <strong>TICONDEROGA</strong><span>SYSTEMS HOLDINGS</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links" data-open="false">
+        <a href="#platforms">Platforms</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#pilot">Pilot access</a>
+        <a class="nav-portal" href="https://ticonderogasystem.xyz/">System portal ↗</a>
+      </div>
+    </nav>
+  </header>
 
-    <div class="sec-title">Core Metrics</div>
-    <div class="grid">
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-vignette"></div>
+      </div>
 
-      <!-- DAP Engine -->
-      <div class="card">
-        <div class="card-label">DAP Engine</div>
-        <div class="card-val green" id="dapScore">847</div>
-        <div class="card-sub">LTV Score · Active</div>
-        <div style="margin-top:.8rem;">
-          <div class="bar-row">
-            <div class="bar-item">
-              <div class="bar-name">Premium</div>
-              <div class="bar-track"><div class="bar-fill" style="width:68%;background:var(--gold);"></div></div>
-              <div class="bar-pct">68%</div>
-            </div>
-            <div class="bar-item">
-              <div class="bar-name">Moderate</div>
-              <div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--green);"></div></div>
-              <div class="bar-pct">45%</div>
-            </div>
-            <div class="bar-item">
-              <div class="bar-name">Discount</div>
-              <div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--mist);"></div></div>
-              <div class="bar-pct">22%</div>
-            </div>
-            <div class="bar-item">
-              <div class="bar-name">Engaged</div>
-              <div class="bar-track"><div class="bar-fill" style="width:81%;background:var(--uv);"></div></div>
-              <div class="bar-pct">81%</div>
+      <div class="hero-inner">
+        <div class="orbital" aria-hidden="true">
+          <div class="orbit" style="--tilt:74deg; --yaw:0deg;">
+            <div class="orbit-plane" style="--dur:20s; --ring:rgba(197,160,89,.42);">
+              <span class="sat" style="--sat:#f1d592; --sat-glow:rgba(241,213,146,.7);"></span>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- TicoJitsu -->
-      <div class="card">
-        <div class="card-label">TicoJitsu · Node 7</div>
-        <div class="card-val" id="tjBalance">982,500</div>
-        <div class="card-sub">TJ · INDYBLOC_MASTER_WALLET</div>
-        <div style="margin-top:.8rem;">
-          <div class="stat-row">
-            <div class="stat"><span class="stat-v" id="tjCirc">10k</span><span class="stat-l">Escrow</span></div>
-            <div class="stat"><span class="stat-v">7</span><span class="stat-l">Node</span></div>
-            <div class="stat"><span class="stat-v" id="tjBlk">—</span><span class="stat-l">Block</span></div>
+          <div class="orbit" style="--tilt:74deg; --yaw:60deg;">
+            <div class="orbit-plane" style="--dur:28s; --ring:rgba(255,255,255,.14); --dir:reverse;">
+              <span class="sat" style="--sat:#cfd6e2; --sat-glow:rgba(207,214,226,.5);"></span>
+            </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Streams -->
-      <div class="card">
-        <div class="card-label">Kafka · 6 Streams</div>
-        <div class="card-val green" id="streamRate">4,847</div>
-        <div class="card-sub">events/sec · Redpanda</div>
-        <div style="margin-top:.8rem;">
-          <div class="bar-row" id="streamBars">
-            <div class="bar-item"><div class="bar-name">dap.events</div><div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--gold);"></div></div><div class="bar-pct" id="s1">82%</div></div>
-            <div class="bar-item"><div class="bar-name">dap.scores</div><div class="bar-track"><div class="bar-fill" style="width:61%;background:var(--gold);"></div></div><div class="bar-pct" id="s2">61%</div></div>
-            <div class="bar-item"><div class="bar-name">integrity.vault</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--green);"></div></div><div class="bar-pct">100%</div></div>
+          <div class="orbit" style="--tilt:22deg; --yaw:0deg;">
+            <div class="orbit-plane" style="--dur:17s; --ring:rgba(96,165,250,.3);">
+              <span class="sat" style="--sat:#60a5fa; --sat-glow:rgba(96,165,250,.65);"></span>
+            </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Hub Nodes -->
-      <div class="card">
-        <div class="card-label">Three-Hub Architecture</div>
-        <div style="margin-top:.3rem;">
-          <div class="node-map" id="nodeMap">
-            <!-- rendered by JS -->
+          <div class="orbit" style="--tilt:74deg; --yaw:120deg;">
+            <div class="orbit-plane" style="--dur:34s; --ring:rgba(197,160,89,.2); --dir:reverse;">
+              <span class="sat" style="--sat:#c5a059; --sat-glow:rgba(197,160,89,.55);"></span>
+            </div>
           </div>
+          <div class="core-halo"></div>
+          <div class="core"></div>
         </div>
-      </div>
 
-    </div>
-
-    <div class="sec-title">System</div>
-    <div class="grid">
-
-      <!-- TEAKWOOD -->
-      <div class="card">
-        <div class="card-label">TEAKWOOD · Audit Layer</div>
-        <div class="card-val" id="teakBlocks">14,822</div>
-        <div class="card-sub">Sealed blocks · integrity.vault</div>
-        <canvas class="mini-canvas" id="teakCanvas"></canvas>
-      </div>
-
-      <!-- Quill -->
-      <div class="card">
-        <div class="card-label">Quill → Saber → BEANS</div>
-        <div class="stat-row" style="margin-top:.3rem;">
-          <div class="stat"><span class="stat-v green">●</span><span class="stat-l">Quill</span></div>
-          <div class="stat"><span class="stat-v green">●</span><span class="stat-l">Saber</span></div>
-          <div class="stat"><span class="stat-v green">●</span><span class="stat-l">BEANS</span></div>
-          <div class="stat"><span class="stat-v green">●</span><span class="stat-l">UHO</span></div>
+        <p class="eyebrow">Independent systems · Verifiable infrastructure</p>
+        <h1 id="hero-title">Infrastructure.<span>Sovereign Data. Controlled Systems.</span></h1>
+        <p class="hero-copy">We build secure, auditable systems for data, identity, logistics, and transactions. Designed so you stay in control and can verify the math yourself.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#platforms">Explore the platforms <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="https://ticonderogasystem.xyz/">System access <span aria-hidden="true">↗</span></a>
         </div>
-        <div style="margin-top:.8rem;font-size:.38rem;color:var(--muted);letter-spacing:.06em;">
-          WireGuard · 10.13.13.0/24 · port 51820
-        </div>
+        <p class="hero-note">TICONDEROGA SYSTEMS HOLDINGS · DIGITAL INFRASTRUCTURE</p>
       </div>
+    </section>
 
-      <!-- Live Feed -->
-      <div class="card half">
-        <div class="card-label">Live Event Feed</div>
-        <div class="feed" id="feed">
-          <div class="feed-item">
-            <span class="feed-time">--:--:--</span>
-            <span class="feed-type info">BOOT</span>
-            <span class="feed-msg">TiconRex core dashboard initialized</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="sec-title">Craig Gazette · J Sons & Wyld</div>
-    <div class="grid">
-      <div class="card">
-        <div class="card-label">Craig Gazette</div>
-        <div class="stat-row" style="margin-top:.3rem;">
-          <div class="stat"><span class="stat-v">003</span><span class="stat-l">Current Issue</span></div>
-          <div class="stat"><span class="stat-v" id="gazetteViews">—</span><span class="stat-l">Views Today</span></div>
-        </div>
-        <div style="margin-top:.7rem;font-size:.38rem;color:var(--muted);">gazette.ticonderoga.online · Byline: Rigby Donovan</div>
-      </div>
-      <div class="card">
-        <div class="card-label">J Sons & Wyld</div>
-        <div class="stat-row" style="margin-top:.3rem;">
-          <div class="stat"><span class="stat-v gold" style="color:var(--gold);">JEKYLL</span><span class="stat-l">Mode</span></div>
-          <div class="stat"><span class="stat-v">Craig</span><span class="stat-l">Location</span></div>
-        </div>
-        <div style="margin-top:.7rem;font-size:.38rem;color:var(--muted);">Space acquisition · DAP pilot · 1-for-1 model</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Jan Jupiter · Owmosis</div>
-        <div class="card-val" style="font-size:1.1rem;color:var(--uv);">Rodeo Breakbeats</div>
-        <div class="card-sub">Zepherr · Halley's or Bust · 🏆 Grammy</div>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Data attestation</span><i>◆</i>
+        <span>Cryptographic verification</span><i>◆</i>
+        <span>Logistics intelligence</span><i>◆</i>
+        <span>Edge computing</span><i>◆</i>
+        <span>Identity &amp; access</span><i>◆</i>
+        <span>Business analytics</span><i>◆</i>
+        <span>Continuity planning</span><i>◆</i>
+        <span>Data attestation</span><i>◆</i>
+        <span>Cryptographic verification</span><i>◆</i>
+        <span>Logistics intelligence</span><i>◆</i>
+        <span>Edge computing</span><i>◆</i>
+        <span>Identity &amp; access</span><i>◆</i>
+        <span>Business analytics</span><i>◆</i>
+        <span>Continuity planning</span><i>◆</i>
       </div>
     </div>
 
-  </div>
-</main>
+    <section class="section platforms" id="platforms" aria-labelledby="platforms-title">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">The operating portfolio</p>
+          <h2 id="platforms-title">Active Platforms</h2>
+          <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+          <p style="margin-top:1.1rem;">Connected products and services across data integrity, logistics, local information, institutional supply, home services, and business analytics.</p>
+        </div>
 
-<!-- ── PULSE BAR ── -->
-<div class="pbar">
-  <div class="pi">TEAKWOOD <span class="ok">✓</span></div>
-  <div class="pi">DAP <span class="w">4P</span></div>
-  <div class="pi">Craig <span class="ok">72%</span></div>
-  <div class="pi">Hayden <span class="w">45%</span></div>
-  <div class="pi">Walsenburg <span class="w">21%</span></div>
-  <div class="pi">UHO <span class="v" id="ph">—</span></div>
-  <div class="pi">Lat <span class="v" id="pl">—</span>ms</div>
-  <div class="pi">WG <span class="ok">10.13.13.0/24</span></div>
-  <div class="pi">TJ <span class="ok">NODE 7</span></div>
-</div>
+        <div class="platform-grid">
+          <article class="platform-card" data-index="01" data-reveal style="--i:0">
+            <div class="card-top">
+              <span class="platform-index">01 / DATA ATTESTATION</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.9 8 7 9 4.1-1 7-4.8 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
+              </span>
+            </div>
+            <span class="platform-tag">Cryptographic proof</span>
+            <h3 class="platform-title">The Carnet Engine</h3>
+            <p class="platform-desc">Create verifiable records with SHA-256 hashing and a tamper-evident, hash-chained ledger. Designed for evidence workflows, supply-chain records, and digital provenance.</p>
+            <div class="platform-meta">Pilot pricing · $5 per verification*</div>
+          </article>
 
-<script>
-// ══════════════════════════════════════════════════════
-//  3D DINOSAUR BACKGROUND
-//  T-Rex wireframe skeleton, WebGL-style with Canvas2D
-//  Roams the screen, breathing, head tracking cursor
-// ══════════════════════════════════════════════════════
-(function initDino(){
-  var cv = document.getElementById('dinoCanvas');
-  var ctx = cv.getContext('2d');
-  var W, H;
-  function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
-  resize();
-  window.addEventListener('resize', resize, {passive:true});
+          <article class="platform-card" data-index="02" data-reveal style="--i:1">
+            <div class="card-top">
+              <span class="platform-index">02 / LOGISTICS</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M4 16V7h9v9"/><path d="M13 10h4l3 3v3h-3"/></svg>
+              </span>
+            </div>
+            <span class="platform-tag">Freight intelligence</span>
+            <h3 class="platform-title">Freight Intelligence</h3>
+            <p class="platform-desc">A data-driven workflow for evaluating freight opportunities, broker signals, operating context, and potential margin. Data sources and coverage depend on the deployed plan.</p>
+            <div class="platform-meta">B2B subscription · Details on request</div>
+          </article>
 
-  // Mouse tracking for head
-  var mx = 0.5, my = 0.5;
-  window.addEventListener('mousemove', function(e){ mx=e.clientX/W; my=e.clientY/H; }, {passive:true});
-  window.addEventListener('touchmove', function(e){ if(e.touches[0]){ mx=e.touches[0].clientX/W; my=e.touches[0].clientY/H; }}, {passive:true});
+          <article class="platform-card" data-index="03" data-reveal style="--i:2">
+            <div class="card-top">
+              <span class="platform-index">03 / JOURNALISM</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>
+              </span>
+            </div>
+            <span class="platform-tag">Local information</span>
+            <h3 class="platform-title">The Craig Gazette</h3>
+            <p class="platform-desc">Independent local reporting and public-interest research focused on the Yampa River region, public records, civic decisions, and economic transitions in Northwest Colorado.</p>
+            <div class="platform-meta">Reports and research · Availability varies</div>
+          </article>
 
-  // ── Dino skeleton definition (T-Rex proportions) ──
-  // All coords relative to center, will be scaled by size
-  function getDinoPoints(t, breathe, headX, headY, size){
-    var b = breathe * 0.012; // breathing amplitude
-    var s = size;
+          <article class="platform-card" data-index="04" data-reveal style="--i:3">
+            <div class="card-top">
+              <span class="platform-index">04 / INSTITUTIONAL SUPPLY</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg>
+              </span>
+            </div>
+            <span class="platform-tag">Wholesale provisions</span>
+            <h3 class="platform-title">J Sons &amp; Wyld</h3>
+            <p class="platform-desc">An institutional supply concept focused on practical hygiene and care provisions, with an emphasis on packaging integrity, dependable fulfillment, and wholesale relationships.</p>
+            <div class="platform-meta">B2B wholesale · Inquiries welcome</div>
+          </article>
 
-    // Body segments
-    var hip   = {x:0,    y:0};
-    var spine1 = {x:-0.18*s, y:(-0.05+b)*s};
-    var spine2 = {x:-0.35*s, y:(-0.12+b*0.8)*s};
-    var chest  = {x:-0.5*s,  y:(-0.15+b*1.2)*s};
-    var neck1  = {x:-0.6*s,  y:(-0.25+b*1.5)*s};
-    var neck2  = {x:-0.65*s, y:(-0.38+b*1.3)*s};
+          <article class="platform-card" data-index="05" data-reveal style="--i:4">
+            <div class="card-top">
+              <span class="platform-index">05 / HOME SERVICES</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+              </span>
+            </div>
+            <span class="platform-tag">Local coordination</span>
+            <h3 class="platform-title">Deer Horn Home Living</h3>
+            <p class="platform-desc">A local home-support concept connecting households with non-medical assistance such as companionship, household help, scheduling, and transportation coordination.</p>
+            <div class="platform-meta">Service availability · Location dependent</div>
+          </article>
 
-    // Head (tracks cursor)
-    var hOff = {x:(headX-0.5)*0.12*s, y:(headY-0.5)*0.08*s};
-    var skull  = {x:-0.7*s+hOff.x,  y:(-0.48+b)*s+hOff.y};
-    var snout  = {x:-0.88*s+hOff.x, y:(-0.44+b)*s+hOff.y};
-    var jaw    = {x:-0.85*s+hOff.x, y:(-0.38+b)*s+hOff.y};
-    var eye    = {x:-0.72*s+hOff.x, y:(-0.52+b)*s+hOff.y};
-    var crest  = {x:-0.68*s+hOff.x, y:(-0.56+b)*s+hOff.y};
+          <article class="platform-card" data-index="06" data-reveal style="--i:5">
+            <div class="card-top">
+              <span class="platform-index">06 / BUSINESS SOFTWARE</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-6M11 20V8M17 20v-9"/><path d="M3 20h18"/></svg>
+              </span>
+            </div>
+            <span class="platform-tag">SaaS analytics</span>
+            <h3 class="platform-title">BEANS</h3>
+            <p class="platform-desc">Operational analytics for independent barbershops and salons, helping owners understand busy periods, quiet periods, staffing patterns, and opportunities to improve utilization.</p>
+            <div class="platform-meta">Concept pricing · $25–$99 per month*</div>
+          </article>
+        </div>
 
-    // Tail
-    var tail1 = {x:0.22*s, y:(0.02-b*0.3)*s};
-    var tail2 = {x:0.42*s, y:(0.08-b*0.2)*s};
-    var tail3 = {x:0.58*s, y:(0.15-b*0.1)*s};
-    var tailTip= {x:0.7*s,  y:0.2*s};
+        <p class="muted" style="font-size:.72rem;margin:1rem 0 0;">
+          *Indicative pricing supplied for the pilot/portfolio presentation. Confirm current availability, scope, and terms before purchase.
+        </p>
+      </div>
+    </section>
 
-    // Walk cycle
-    var walk = Math.sin(t * 2.5);
-    var walk2 = Math.sin(t * 2.5 + Math.PI);
+    <section class="section architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="shell architecture-grid">
+        <div class="architecture-copy" data-reveal>
+          <p class="eyebrow">Built for continuity</p>
+          <h2 id="architecture-title">Reliable solutions for unreliable environments.</h2>
+          <p>Edge-native architecture can bring services closer to users while supporting resilient operations. Ticonderoga's design principles emphasize verifiable records, controlled access, clear service boundaries, and recoverable systems.</p>
+          <div class="principles">
+            <div class="principle">Cryptographic verification where appropriate</div>
+            <div class="principle">Least-privilege identity and access</div>
+            <div class="principle">Observable services and auditable changes</div>
+            <div class="principle">Documented recovery and continuity paths</div>
+          </div>
+        </div>
 
-    // Legs (back legs)
-    var lhip1  = {x:0.04*s,  y:0.05*s};
-    var lknee1 = {x:0.08*s+walk*0.04*s, y:0.28*s};
-    var lfoot1 = {x:0.06*s+walk*0.08*s, y:0.5*s};
-    var ltoe1a = {x:0.02*s+walk*0.08*s, y:0.54*s};
-    var ltoe1b = {x:0.12*s+walk*0.08*s, y:0.54*s};
+        <div class="iso-visual" data-reveal style="--i:2">
+          <svg viewBox="0 0 520 470" role="presentation" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f1d592" stop-opacity=".95"/>
+                <stop offset=".55" stop-color="#c5a059" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#60a5fa" stop-opacity=".4"/>
+              </linearGradient>
+              <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f1d592" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#f1d592" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="nodeGlow">
+                <stop offset="0" stop-color="#f1d592" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#c5a059" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
 
-    var lhip2  = {x:-0.04*s, y:0.05*s};
-    var lknee2 = {x:-0.0*s+walk2*0.04*s, y:0.28*s};
-    var lfoot2 = {x:0.02*s+walk2*0.08*s, y:0.5*s};
-    var ltoe2a = {x:-0.02*s+walk2*0.08*s, y:0.54*s};
-    var ltoe2b = {x:0.08*s+walk2*0.08*s,  y:0.54*s};
+            <g class="iso-stack">
+              <line class="vline" x1="110" y1="340" x2="110" y2="130"/>
+              <line class="vline" x1="410" y1="340" x2="410" y2="130"/>
+              <line class="vline" x1="260" y1="415" x2="260" y2="205"/>
 
-    // Arms (tiny T-Rex arms)
-    var shoulder= {x:-0.48*s, y:(-0.08+b)*s};
-    var elbow1  = {x:-0.56*s, y:(-0.0+b)*s};
-    var hand1   = {x:-0.62*s, y:(0.04+b)*s};
-    var claw1a  = {x:-0.64*s, y:(0.07+b)*s};
-    var claw1b  = {x:-0.6*s,  y:(0.08+b)*s};
+              <path class="plate" d="M260 265 L410 340 L260 415 L110 340 Z"/>
+              <path class="plate" d="M260 195 L410 270 L260 345 L110 270 Z"/>
+              <path class="plate" d="M260 125 L410 200 L260 275 L110 200 Z"/>
+              <path class="plate plate-top" d="M260 55 L410 130 L260 205 L110 130 Z" filter="url(#softGlow)"/>
 
-    return {
-      // Spine
-      spine: [hip, spine1, spine2, chest, neck1, neck2],
-      // Head
-      head: [neck2, skull, crest, skull, snout, jaw, neck2],
-      eye: eye,
-      // Tail
-      tail: [hip, tail1, tail2, tail3, tailTip],
-      // Legs
-      leg1: [lhip1, lknee1, lfoot1, ltoe1a, lfoot1, ltoe1b],
-      leg2: [lhip2, lknee2, lfoot2, ltoe2a, lfoot2, ltoe2b],
-      // Arms
-      arm: [shoulder, elbow1, hand1, claw1a, hand1, claw1b],
-      // Ribs (simple lines from spine)
-      ribs: [
-        [spine2, {x:spine2.x-0.04*s, y:spine2.y+0.12*s}],
-        [spine2, {x:spine2.x+0.04*s, y:spine2.y+0.12*s}],
-        [{x:(spine2.x+chest.x)/2, y:(spine2.y+chest.y)/2},
-         {x:(spine2.x+chest.x)/2-0.04*s, y:(spine2.y+chest.y)/2+0.14*s}],
-        [{x:(spine2.x+chest.x)/2, y:(spine2.y+chest.y)/2},
-         {x:(spine2.x+chest.x)/2+0.04*s, y:(spine2.y+chest.y)/2+0.14*s}],
-      ]
-    };
-  }
+              <line class="beam" x1="260" y1="205" x2="260" y2="20"/>
 
-  // ── Dino state ──
-  var dinoX = W * 0.6;
-  var dinoY = H * 0.65;
-  var dinoVX = 0.4;
-  var dinoVY = 0;
-  var dinoSize = Math.min(W, H) * 0.32;
-  var dinoDir = 1; // 1=right, -1=left
-  var t = 0;
-  var breathe = 0;
-  var roarTimer = 0;
-  var roarAlpha = 0;
+              <circle class="node-halo" cx="260" cy="130" r="18"/>
+              <path class="node" d="M260 124 L268 130 L260 136 L252 130 Z"/>
+              <circle class="node-halo" cx="260" cy="90" r="13"/>
+              <path class="node" d="M260 85 L267 90 L260 95 L253 90 Z"/>
+              <circle class="node-halo" cx="260" cy="170" r="13"/>
+              <path class="node" d="M260 165 L267 170 L260 175 L253 170 Z"/>
+              <circle class="node-halo" cx="185" cy="130" r="13"/>
+              <path class="node" d="M185 125 L192 130 L185 135 L178 130 Z"/>
+              <circle class="node-halo" cx="335" cy="130" r="13"/>
+              <path class="node" d="M335 125 L342 130 L335 135 L328 130 Z"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
 
-  // ── Draw functions ──
-  function drawPath(pts, col, lw, glow){
-    if(pts.length < 2) return;
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    for(var i=1;i<pts.length;i++) ctx.lineTo(pts[i].x, pts[i].y);
-    if(glow){ ctx.shadowColor=col; ctx.shadowBlur=12; }
-    ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.lineCap='round'; ctx.lineJoin='round';
-    ctx.stroke(); ctx.shadowBlur=0;
-  }
+    <section class="section ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">One foundation · Distinct identities</p>
+          <h2 id="ecosystem-title">The Ticonderoga Ecosystem</h2>
+          <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+          <p style="margin-top:1.1rem;">Separate experiences, coordinated infrastructure, and clear boundaries between public identity, commercial activity, and platform operations.</p>
+        </div>
 
-  function drawDino(cx, cy, dir, t, breathe){
-    var d = getDinoPoints(t, breathe, mx, my, dinoSize);
+        <div class="ecosystem-grid">
+          <article class="ecosystem-card" data-reveal style="--i:0">
+            <span class="eyebrow">Institutional</span>
+            <h3>Ticonderoga Systems Holdings</h3>
+            <p>Company identity, institutional information, client relationships, documentation, and enterprise services.</p>
+            <a href="https://ticonderoga.online/">You are here ↗</a>
+          </article>
+          <article class="ecosystem-card" data-reveal style="--i:1">
+            <span class="eyebrow">Commercial</span>
+            <h3>J Sons &amp; Wyld</h3>
+            <p>A distinct commercial and creative identity for products, craft, experimentation, and wholesale activity.</p>
+            <a href="#platforms">Explore the portfolio ↗</a>
+          </article>
+          <article class="ecosystem-card" data-reveal style="--i:2">
+            <span class="eyebrow">Operations</span>
+            <h3>Ticonderoga System</h3>
+            <p>The operational entry point for platform status, service discovery, administrator workflows, and recovery.</p>
+            <a href="https://ticonderogasystem.xyz/">Open system portal ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(dir, 1); // flip for direction
+    <section class="section pricing" id="pilot" aria-labelledby="pilot-title">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Start with a verifiable workflow</p>
+          <h2 id="pilot-title">Pilot Access Architecture</h2>
+          <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+          <p style="margin-top:1.1rem;">Evaluate the Carnet workflow with a pilot license and a defined API integration path.</p>
+        </div>
 
-    // Depth layers: back leg first
-    var legCol = 'rgba(201,168,76,0.2)';
-    var bodyCol = 'rgba(201,168,76,0.55)';
-    var glowCol = 'rgba(201,168,76,0.8)';
-    var accentCol = 'rgba(0,255,80,0.6)';
+        <div class="pricing-container" data-reveal style="--i:2">
+          <div class="pricing-details">
+            <span class="eyebrow">Carnet Engine · Pilot</span>
+            <h3>Proof you can inspect.</h3>
+            <p>Request a Carnet Token for access to the pilot environment. Confirm the current API scope, token terms, and supported integrations before purchase. The $49 pilot license includes a starter allotment of verification credits; per-verification pricing ($5) applies beyond that allotment.</p>
+            <ul class="features">
+              <li>One pilot access token, subject to issuance terms</li>
+              <li>Access to the designated edge API environment</li>
+              <li>Tamper-evident, hash-chained ledger workflow</li>
+              <li>Local command-line workflow for supported environments</li>
+            </ul>
+          </div>
+          <div class="pricing-card">
+            <span class="price-label">Pilot license</span>
+            <div class="price">$49<span> / one-time</span></div>
+            <button class="btn btn-primary checkout-button" type="button">Request pilot access</button>
+            <noscript>
+              <p class="noscript-note">JavaScript is required to generate a secure checkout link. Please enable it or contact us directly.</p>
+            </noscript>
+            <p class="checkout-note">Secure checkout link generated by the Carnet service. Payment provider and availability are confirmed by the server.</p>
+            <p class="checkout-error" role="alert" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    // Shadow on ground
-    ctx.save();
-    ctx.scale(1, 0.15);
-    ctx.beginPath();
-    ctx.ellipse(0.1*dinoSize, 3.6*dinoSize, dinoSize*0.3, dinoSize*0.08, 0, 0, Math.PI*2);
-    ctx.fillStyle = 'rgba(0,0,0,0.3)';
-    ctx.fill();
-    ctx.restore();
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-inner">
+        <div data-reveal>
+          <p class="eyebrow">Build with intention</p>
+          <h2 id="contact-title">Bring structure to the signal.</h2>
+          <p>For platform inquiries, pilot discussions, partnerships, or institutional service questions, contact Ticonderoga Systems Holdings.</p>
+        </div>
+        <div class="contact-actions" data-reveal style="--i:1">
+          <a class="btn btn-primary" href="mailto:hello@ticonderoga.online">Contact us <span aria-hidden="true">✉</span></a>
+          <a class="btn btn-secondary" href="https://ticonderogasystem.xyz/">Visit system portal ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    // Back leg
-    drawPath(d.leg2, legCol, 1.5, false);
-    // Ribs
-    d.ribs.forEach(function(rib){ drawPath(rib, 'rgba(201,168,76,0.25)', 1, false); });
-    // Spine / body
-    drawPath(d.spine, bodyCol, 2.5, true);
-    // Tail
-    drawPath(d.tail, bodyCol, 2, false);
-    // Front leg
-    drawPath(d.leg1, bodyCol, 2, false);
-    // Arm
-    drawPath(d.arm, 'rgba(201,168,76,0.45)', 1.5, false);
-    // Head
-    drawPath(d.head, glowCol, 2.5, true);
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="#top" aria-label="Ticonderoga Systems Holdings home">
+          <strong>TICONDEROGA</strong><span>SYSTEMS HOLDINGS</span>
+        </a>
+        <p class="copyright">© <span id="year"></span> Ticonderoga Systems Holdings. All rights reserved.<br>
+          Craig, Moffat County, Colorado, United States · <a href="mailto:hello@ticonderoga.online">hello@ticonderoga.online</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#platforms">Platforms</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#pilot">Pilot access</a>
+        <a href="https://ticonderogasystem.xyz/">System portal</a>
+      </nav>
+    </div>
+  </footer>
 
-    // Eye
-    ctx.beginPath();
-    ctx.arc(d.eye.x, d.eye.y, 3, 0, Math.PI*2);
-    ctx.fillStyle = accentCol;
-    ctx.shadowColor = var_green; ctx.shadowBlur = 8;
-    ctx.fill(); ctx.shadowBlur = 0;
+  <script>
+    document.documentElement.classList.add("js-ready");
+    "use strict";
 
-    // Roar effect
-    if(roarAlpha > 0){
-      ctx.save();
-      var snoutX = -0.88*dinoSize * dir; // approx
-      ctx.globalAlpha = roarAlpha;
-      for(var i=1;i<=3;i++){
-        ctx.beginPath();
-        ctx.arc(d.head[4].x, d.head[4].y, i*18*roarAlpha, 0, Math.PI*2);
-        ctx.strokeStyle = 'rgba(0,255,80,'+(0.4/i)+')';
-        ctx.lineWidth = 1;
-        ctx.stroke();
+    const CHECKOUT_ENDPOINT =
+      "https://carnet.ticonderoga.online/api/v1/carnet/generate";
+    const ALLOWED_CHECKOUT_HOSTS = [
+      "carnet.ticonderoga.online",
+      "pay.ticonderoga.online",
+      "checkout.stripe.com"
+    ];
+    const CHECKOUT_TIMEOUT_MS = 12000;
+
+    const header = document.getElementById("site-header");
+    if (header) {
+      const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 12);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    if (menuToggle && navLinks) {
+      const setOpen = (open) => {
+        navLinks.dataset.open = String(open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      };
+      menuToggle.addEventListener("click", () => {
+        setOpen(navLinks.dataset.open !== "true");
+      });
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setOpen(false));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setOpen(false);
+      });
+    }
+
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    const revealEls = document.querySelectorAll("[data-reveal]");
+    if (revealEls.length) {
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("in"));
       }
-      ctx.globalAlpha = 1;
-      ctx.restore();
     }
 
-    ctx.restore();
-  }
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+    const hero = document.querySelector(".hero");
+    if (hero && !prefersReducedMotion && hasFinePointer) {
+      const glow = document.createElement("div");
+      glow.className = "pointer-glow";
+      glow.setAttribute("aria-hidden", "true");
+      hero.appendChild(glow);
 
-  var var_green = '#00ff50';
-  var frame = 0;
-  var lastTime = performance.now();
-  var fps = 60;
-
-  function draw(now){
-    var dt = Math.min((now - lastTime) / 1000, 0.05);
-    lastTime = now;
-    fps = fps * 0.9 + (1/dt) * 0.1;
-    frame++;
-    t += dt;
-    breathe = Math.sin(t * 1.2);
-
-    ctx.clearRect(0, 0, W, H);
-
-    // Ground line
-    var groundY = H * 0.82;
-    ctx.beginPath();
-    ctx.moveTo(0, groundY);
-    ctx.lineTo(W, groundY);
-    ctx.strokeStyle = 'rgba(201,168,76,0.06)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // Move dino
-    dinoX += dinoVX * dt * 60;
-    dinoY = groundY - dinoSize * 0.5; // keep on ground
-
-    // Bounce off walls
-    var margin = dinoSize * 0.5;
-    if(dinoX > W - margin){ dinoDir = -1; dinoVX = -Math.abs(dinoVX); roarTimer = 120; }
-    if(dinoX < margin){ dinoDir = 1; dinoVX = Math.abs(dinoVX); roarTimer = 120; }
-
-    // Roar
-    if(roarTimer > 0){ roarTimer--; roarAlpha = Math.sin(roarTimer/120*Math.PI); }
-    else{ roarAlpha = 0; }
-
-    // Draw
-    drawDino(dinoX, dinoY, dinoDir, t, breathe);
-
-    // HUD
-    if(frame % 20 === 0){
-      document.getElementById('dh-fps').textContent = 'FPS  '+Math.round(fps);
-      document.getElementById('dh-verts').textContent = 'VERTS  ~42';
-      document.getElementById('dh-mode').textContent = roarTimer>0?'MODE  ROAR':'MODE  ROAM';
+      let raf = 0;
+      hero.addEventListener("pointermove", (event) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          const rect = hero.getBoundingClientRect();
+          glow.style.setProperty("--x", (event.clientX - rect.left) + "px");
+          glow.style.setProperty("--y", (event.clientY - rect.top) + "px");
+          raf = 0;
+        });
+      });
     }
 
-    requestAnimationFrame(draw);
-  }
+    const errorEl = document.querySelector(".checkout-error");
+    const buttons = document.querySelectorAll(".checkout-button");
 
-  // Delay start on mobile
-  var startDelay = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ? 300 : 0;
-  setTimeout(function(){ requestAnimationFrame(draw); }, startDelay);
-})();
+    buttons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = "Generating secure link…";
+        if (errorEl) {
+          errorEl.textContent = "";
+          errorEl.dataset.visible = "false";
+        }
 
-// ══════════════════════════════════════════════════════
-//  DASHBOARD SYSTEMS
-// ══════════════════════════════════════════════════════
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), CHECKOUT_TIMEOUT_MS);
 
-// ── Clock ──
-function updateClock(){
-  var now = new Date();
-  document.getElementById('hdrTime').textContent =
-    now.toTimeString().slice(0,8);
-}
-updateClock(); setInterval(updateClock, 1000);
+        try {
+          const response = await fetch(CHECKOUT_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              source: "ticonderoga_online",
+              product: "pilot_access",
+              payload: "pilot-access-request"
+            }),
+            signal: controller.signal
+          });
 
-// ── Pulse bar ──
-function updatePBar(){
-  var t = Date.now();
-  document.getElementById('ph').textContent = Math.round(40+Math.sin(t/28000)*12+(Math.random()*4-2));
-  document.getElementById('pl').textContent = Math.round(50+Math.sin(t/43000)*18+(Math.random()*6-3));
-}
-updatePBar(); setInterval(updatePBar, 4000);
+          if (!response.ok) {
+            throw new Error(`Checkout service returned HTTP ${response.status}.`);
+          }
 
-// ── DAP Score ──
-setInterval(function(){
-  var v = 820 + Math.floor(Math.random()*80);
-  document.getElementById('dapScore').textContent = v;
-}, 3000);
+          const data = await response.json();
+          if (typeof data.checkout_url !== "string") {
+            throw new Error("The checkout service did not return a checkout URL.");
+          }
 
-// ── Stream rate ──
-setInterval(function(){
-  document.getElementById('streamRate').textContent = (4000+Math.floor(Math.random()*1200)).toLocaleString();
-}, 2000);
+          const checkoutUrl = new URL(data.checkout_url);
+          if (checkoutUrl.protocol !== "https:") {
+            throw new Error("The checkout service returned an insecure URL.");
+          }
+          if (!ALLOWED_CHECKOUT_HOSTS.includes(checkoutUrl.hostname)) {
+            throw new Error(`Unexpected checkout host: ${checkoutUrl.hostname}`);
+          }
 
-// ── TEAKWOOD blocks ──
-var blocks = 14822;
-setInterval(function(){
-  blocks += Math.floor(Math.random()*3)+1;
-  document.getElementById('teakBlocks').textContent = blocks.toLocaleString();
-  document.getElementById('tjBlk').textContent = blocks;
-}, 1800);
+          window.location.assign(checkoutUrl.href);
+        } catch (err) {
+          console.error("Carnet checkout:", err);
+          const aborted = err && err.name === "AbortError";
+          if (errorEl) {
+            errorEl.textContent = aborted
+              ? "The checkout service timed out. Please try again."
+              : "Checkout is temporarily unavailable. Please try again later or contact support.";
+            errorEl.dataset.visible = "true";
+          }
+          button.disabled = false;
+          button.textContent = originalText;
+        } finally {
+          clearTimeout(timer);
+        }
+      });
+    });
+  </script>
 
-// ── Gazette views ──
-var gviews = 127;
-setInterval(function(){
-  if(Math.random()>.6){ gviews++; document.getElementById('gazetteViews').textContent = gviews; }
-}, 5000);
-document.getElementById('gazetteViews').textContent = gviews;
-
-// ── Node map ──
-(function(){
-  var map = document.getElementById('nodeMap');
-  var nodes = [
-    {id:'Craig',    x:'15%', y:'30%', pct:'72%', active:true},
-    {id:'Hayden',   x:'50%', y:'15%', pct:'45%', active:true},
-    {id:'Walsenburg',x:'82%',y:'55%', pct:'21%', active:true},
-  ];
-  // Lines
-  var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;';
-  var defs = `<line x1="15%" y1="30%" x2="50%" y2="15%" stroke="rgba(201,168,76,.2)" stroke-width="1" stroke-dasharray="3,3"/>
-              <line x1="50%" y1="15%" x2="82%" y2="55%" stroke="rgba(201,168,76,.2)" stroke-width="1" stroke-dasharray="3,3"/>
-              <line x1="15%" y1="30%" x2="82%" y2="55%" stroke="rgba(201,168,76,.2)" stroke-width="1" stroke-dasharray="3,3"/>`;
-  svg.innerHTML = defs;
-  map.appendChild(svg);
-
-  nodes.forEach(function(n){
-    var el = document.createElement('div');
-    el.className = 'node';
-    el.style.left = n.x; el.style.top = n.y;
-    el.innerHTML = '<div class="node-dot'+(n.active?' active':'')+'"></div>'+
-      '<div class="node-pct">'+n.pct+'</div>'+
-      '<div class="node-lbl">'+n.id+'</div>';
-    map.appendChild(el);
-  });
-})();
-
-// ── TEAKWOOD mini canvas ──
-(function(){
-  var c = document.getElementById('teakCanvas');
-  var ctx = c.getContext('2d');
-  c.width = c.offsetWidth * window.devicePixelRatio || 280;
-  c.height = 60;
-  var pts = Array(60).fill(0).map(function(_,i){ return 0.3+Math.random()*0.4; });
-
-  function draw(){
-    ctx.clearRect(0,0,c.width,c.height);
-    pts.push(0.2+Math.sin(Date.now()/800)*0.3+Math.random()*0.15);
-    pts.shift();
-    ctx.beginPath();
-    ctx.strokeStyle='rgba(201,168,76,0.6)';
-    ctx.lineWidth=1.5;
-    ctx.shadowColor='#c9a84c'; ctx.shadowBlur=4;
-    for(var i=0;i<pts.length;i++){
-      var x=(i/pts.length)*c.width, y=c.height-(pts[i]*c.height*0.8+c.height*0.1);
-      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
-    }
-    ctx.stroke(); ctx.shadowBlur=0;
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-// ── Live feed ──
-(function(){
-  var feed = document.getElementById('feed');
-  var events = [
-    {type:'ok',   msg:'dap.events stream healthy · 4,847 evt/s'},
-    {type:'info', msg:'TEAKWOOD block #'+14823+' sealed · SHA verified'},
-    {type:'warn', msg:'Hayden node latency spike · 142ms → normalizing'},
-    {type:'ok',   msg:'BEANS behavioral profile updated · 12,441 active'},
-    {type:'info', msg:'TicoJitsu compression trigger · Node 7 threshold'},
-    {type:'ok',   msg:'Quill daemon heartbeat · UHO v1.0 nominal'},
-    {type:'info', msg:'Craig primary hub · 72% activation maintained'},
-    {type:'ok',   msg:'integrity.vault write · batch 0x4A2F sealed'},
-    {type:'warn', msg:'Regression Guard · 1 profile flagged for review'},
-    {type:'ok',   msg:'J Sons & Wyld DAP signal · zone B dwell +12%'},
-    {type:'info', msg:'Craig Gazette · Issue 003 · 128 views today'},
-    {type:'ok',   msg:'Saber scoring cycle complete · 847 avg LTV'},
-  ];
-  var idx = 0;
-
-  function addEntry(){
-    var e = events[idx % events.length]; idx++;
-    var now = new Date().toTimeString().slice(0,8);
-    var el = document.createElement('div');
-    el.className='feed-item';
-    el.innerHTML='<span class="feed-time">'+now+'</span>'+
-      '<span class="feed-type '+e.type+'">'+e.type.toUpperCase()+'</span>'+
-      '<span class="feed-msg">'+e.msg+'</span>';
-    feed.insertBefore(el, feed.firstChild);
-    if(feed.children.length > 12) feed.removeChild(feed.lastChild);
-  }
-
-  // Boot entries
-  setTimeout(function(){ addEntry(); }, 800);
-  setInterval(addEntry, 2800);
-})();
-</script>
+  <script src="/visual.js" defer></script>
 </body>
 </html>
